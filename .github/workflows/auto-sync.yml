@@ -29,6 +29,7 @@ jobs:
           token: ${{ secrets.HF_TOKEN }}
           repo_id: Genius-Society/eluvletter_configurator
           space_sdk: gradio
+          exclude: README.md,.git*,LICENSE
 
       # Step 3 (push): 同步至 ModelScope 创空间
       - name: Sync to ModelScope Studio
@@ -37,7 +38,7 @@ jobs:
         with:
           token: ${{ secrets.MS_TOKEN }}
           repo: Genius-Society/eluvletter_configurator
-          exclude: README.md,requirements.txt,.git*,LICENSE
+          exclude: README.md,.git*,LICENSE,*.mp3
           sync_remote: "true"
           restart: "true"
 
