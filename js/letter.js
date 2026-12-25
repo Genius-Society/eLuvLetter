@@ -61,9 +61,21 @@ function flipEase(t) {
 	return 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
 }
 
+function readFlipDeg() {
+	try {
+		const s = getComputedStyle(flipForm).transform;
+		if (!s || s === 'none') return 0;
+		const m = new DOMMatrixReadOnly(s);
+		return Math.atan2(-m.m13, m.m11) * 180 / Math.PI;
+	} catch (err) {
+		return (location.hash === '#contact') ? 0 : 180;
+	}
+}
+
 function flipEnvelope() {
 	if (flipAngle === null) {
-		flipAngle = (location.hash === '#contact') ? 0 : 180;
+		let deg = readFlipDeg();
+		flipAngle = Math.round((((deg % 360) + 360) % 360) / 180) * 180 % 360;
 		currentAngle = flipAngle;
 	}
 	cancelAnimationFrame(flipRaf);
@@ -89,10 +101,27 @@ function flipEnvelope() {
 	flipRaf = requestAnimationFrame(frame);
 }
 
-$("#stamp").click(flipEnvelope);
-$("#flipback").click(flipEnvelope);
+function goHash(hash) {
+	if (location.hash !== hash) {
+		location.hash = hash;
+	}
+}
 
-$("#open").click(function () {
+$("#stamp").click(function (e) {
+	e.preventDefault();
+	flipEnvelope();
+	goHash('');
+});
+
+$("#flipback").click(function (e) {
+	e.preventDefault();
+	flipEnvelope();
+	goHash('#contact');
+});
+
+$("#open").click(function (e) {
+	e.preventDefault();
+	goHash('#content');
 	if (!envelope_opened) {
 		$('#wax-half').css('display', "block");
 		new Typed('.letter', {
@@ -113,4 +142,14 @@ $("#open").click(function () {
 			$('#music_btn').css("display", "block");
 		}
 	}
+});
+
+$("#close").click(function (e) {
+	e.preventDefault();
+	goHash('');
+});
+
+$("#wax-half").click(function (e) {
+	e.preventDefault();
+	goHash('');
 });
