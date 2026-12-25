@@ -39,6 +39,20 @@ function loadingPage() {
 	heart_div.css('left', (page_width - heart_width) / 2);
 }
 
+let flipAngle = null;
+let flipForm = $('#contact > form.flip');
+
+function flipEnvelope() {
+	if (flipAngle === null) {
+		flipAngle = (location.hash === '#contact') ? 0 : 180;
+	}
+	flipAngle += 180;
+	flipForm.css('transform', 'rotateY(' + flipAngle + 'deg)');
+}
+
+$("#stamp").click(flipEnvelope);
+$("#flipback").click(flipEnvelope);
+
 $("#open").click(function () {
 	if (!envelope_opened) {
 		$('#wax-half').css('display', "block");
